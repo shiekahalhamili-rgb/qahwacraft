@@ -1,0 +1,37 @@
+/* VIP look: black with wine #5a002e. Loaded only for the VIP account. */
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+
+body.vip{
+  --bg:#000000; --surface:#0E0E0E; --sunk:#181818; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2C2C2C;
+  --cherry:#5A002E; --cherry-ink:#FFFFFF; --cherry-tint:#1C1C1C;
+  --leaf:#5A002E; --leaf-tint:#1C1C1C;
+  --gold:#5A002E; --gold-text:#F2F2F2; --gold-ink:#FFFFFF; --cream:#F2F2F2;
+  --amber-tint:#1C1C1C; --lilac-tint:#1C1C1C;
+  --good:#7FD6A4; --warn:#F0B660; --bad:#FF9A93;
+  --shadow:0 8px 24px rgba(0,0,0,.6);
+  --r:20px; color-scheme:dark; color:var(--ink);
+}
+/* #5A002E is too dark to read as text on black, so it is only used as a fill, with white on top. */
+body.vip .brand-name{color:var(--ink)}
+body.vip .topbar,body.vip .band{color:#FFF}
+body.vip .pill.info{color:#FFF;background:var(--cherry)}
+body.vip .band .btn{background:#000;color:#FFF}
+body.vip :focus-visible{outline-color:#FFF}
+body.vip .opt input:checked + span{background:var(--cherry);border-color:var(--cherry)}
+
+.vip-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding-top:8px}
+.vip-hero h1{font-family:"Pacifico",cursive;font-weight:400;font-size:clamp(64px,12vw,132px);line-height:1.25;color:var(--ink);letter-spacing:0}
+.vip-hero .lede{font-size:19px;color:var(--muted);max-width:440px}
+
+.ticket{display:flex;margin-top:28px;max-width:440px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.ticket-off{background:var(--cherry);color:var(--cherry-ink);padding:18px 22px;border-radius:16px 0 0 16px;text-align:center;font-weight:600}
+.ticket-off b{display:block;font-family:var(--f-display);font-size:44px;line-height:1}
+.ticket-body{flex:1;background:var(--surface);border-left:3px dashed #777777;border-radius:0 16px 16px 0;padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center}
+
+.cup{width:100%;max-width:380px;justify-self:center}
+.cup .steam{fill:none;stroke:#777777;stroke-width:9;stroke-linecap:round}
+
+@media (max-width:760px){
+  .vip-hero{grid-template-columns:1fr}
+  .cup{max-width:240px;order:-1}
+}

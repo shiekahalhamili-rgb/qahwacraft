@@ -3,6 +3,10 @@
 $user = current_user();
 $count = cart_count();
 $active = $active ?? '';
+$vip = is_vip($user);
+if ($vip) {
+    $bodyClass = trim(($bodyClass ?? '') . ' vip');
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -13,13 +17,19 @@ $active = $active ?? '';
 <link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<?php if ($vip): ?><link rel="stylesheet" href="assets/vip.css"><?php endif; ?>
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
 
 <div class="topbar"><div class="wrap">
+<?php if ($vip): ?>
+  <span>♥ VIP mode, just for you</span>
+  <span>Code <?= VIP_COUPON ?> takes <?= $COUPONS[VIP_COUPON] * 100 ?>% off</span>
+<?php else: ?>
   <span>One cart, one box, one shipping fee</span>
   <span>Pay with mada or Apple Pay</span>
   <span>IS 332 · Group 5i6</span>
+<?php endif; ?>
 </div></div>
 
 <header class="site">
@@ -41,7 +51,7 @@ $active = $active ?? '';
     <div class="head-actions">
       <?php if ($user): ?>
         <div class="userchip">
-          <span class="hello">Hi, <b><?= e(explode(' ', $user['name'])[0]) ?></b></span>
+          <span class="hello"><?php if ($vip): ?><b>Hi baby ♥</b><?php else: ?>Hi, <b><?= e(explode(' ', $user['name'])[0]) ?></b><?php endif; ?></span>
           <?php if ($user['role'] === 'admin'): ?><a class="admin-link" href="admin.php">Admin</a><?php endif; ?>
           <a class="signin-link" href="account.php">My account</a>
           <form class="logout-form" method="post" action="logout.php"><?= csrf_field() ?><button class="logout-btn" type="submit">Log out</button></form>

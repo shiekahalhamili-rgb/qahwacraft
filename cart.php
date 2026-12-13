@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'coupon') {
         $code = strtoupper(trim($_POST['coupon'] ?? ''));
-        if (isset($COUPONS[$code])) {
+        if (isset($COUPONS[$code]) && ($code !== VIP_COUPON || is_vip(current_user()))) {
             $_SESSION['coupon'] = $code;
             flash('Coupon ' . $code . ' applied: ' . ($COUPONS[$code] * 100) . '% off.');
         } else {
@@ -122,6 +122,10 @@ include 'includes/header.php';
     <div class="sumrow"><span>Subtotal</span><span><?= money($t['subtotal']) ?></span></div>
     <?php if ($t['discount']): ?><div class="sumrow" style="color:var(--good)"><span>Coupon <?= e($t['coupon']) ?></span><span>−<?= money($t['discount']) ?></span></div><?php endif; ?>
     <div class="sumrow"><span>Shipping (one fee)</span><span><?= $t['shipping'] ? money($t['shipping']) : 'Included' ?></span></div>
+    <?php if (is_vip($user) && $t['coupon'] !== VIP_COUPON): ?>
+      <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="coupon"><input type="hidden" name="coupon" value="<?= VIP_COUPON ?>">
+        <button class="btn block">Use my <?= VIP_COUPON ?> discount, baby</button></form>
+    <?php endif; ?>
     <form class="coupon" method="post"><?= csrf_field() ?><input type="hidden" name="action" value="coupon">
       <input name="coupon" placeholder="Coupon code"><button class="btn ghost sm">Apply</button></form>
     <div class="sumrow total"><span>Total</span><span><?= money($t['total']) ?></span></div>

@@ -10,13 +10,20 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_token();
     $st = db()->prepare('SELECT * FROM users WHERE email = ?');
-    $st->execute([trim($_POST['email'] ?? '')]);
+    $st->execute([strtolower(trim($_POST['email'] ?? ''))]);
     $user = $st->fetch();
 
     if ($user && password_verify($_POST['password'] ?? '', $user['password'])) {
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user['id'];
-        flash('Welcome back, ' . explode(' ', $user['name'])[0] . '!');
+        if (is_vip($user)) {
+            flash('Hi baby! Your ' . VIP_COUPON . ' discount is waiting.');
+            if ($back === 'account.php') {
+                redirect('index.php');   // the VIP home page
+            }
+        } else {
+            flash('Welcome back, ' . explode(' ', $user['name'])[0] . '!');
+        }
         redirect($user['role'] === 'admin' && $back === 'account.php' ? 'admin.php' : $back);
     }
     $error = 'Wrong email or password.';

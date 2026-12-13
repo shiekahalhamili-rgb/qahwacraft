@@ -66,6 +66,12 @@ function current_user()
     return $st->fetch() ?: null;
 }
 
+// True when the signed-in user is the VIP account.
+function is_vip($user)
+{
+    return $user && strtolower($user['email']) === VIP_EMAIL;
+}
+
 function require_login($back = 'account.php')
 {
     $user = current_user();
@@ -196,6 +202,10 @@ function cart_totals($courier = null)
         $subtotal += $line['price'] * $line['qty'];
     }
     $coupon = $_SESSION['coupon'] ?? null;
+    // The private coupon stops working if the VIP account is not the one signed in.
+    if ($coupon === VIP_COUPON && !is_vip(current_user())) {
+        $coupon = null;
+    }
     $discount = $coupon ? round($subtotal * $COUPONS[$coupon], 2) : 0;
     $after = $subtotal - $discount;
     // One shipping fee per order when it has products; subscription deliveries include delivery.

@@ -18,7 +18,12 @@ $COUPONS = [
     'WELCOME15' => 0.15,   // first order
     'COFFEEDAY' => 0.10,   // seasonal campaign
     'SAMMER'  => 1 ,   // lecturer discount (Sammer Aldbass)
+    'HMD26'     => 0.50,   // private VIP discount, only for VIP_EMAIL
 ];
+
+// The VIP account: gets its own look and the private coupon.
+define('VIP_EMAIL', 'hmd@gmail.com');
+define('VIP_COUPON', 'HMD26');
 
 // One delivery service: everything ships together in one box with one fee.
 $COURIERS = [
@@ -56,4 +61,5 @@ $ACCOUNTS = [
     ['Sammer Aldbass', 'sammer.aldbass@qahwacraft.sa', 'Sammer@2026', 'customer', 'Lecturer account'],
     ['Noura Al-Qahtani', 'demo@qahwacraft.sa', 'Demo@1234', 'customer', 'Demo customer'],
     ['Admin', 'admin@qahwacraft.sa', 'Admin@2026', 'admin', 'Admin account'],
+    ['HMD', 'hmd@gmail.com', 'HmdBaby@26', 'customer', 'VIP account'],
 ];
